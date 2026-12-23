@@ -3,9 +3,9 @@
 <head>
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.google.com">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>MOVH Personal</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/personal-apple-touch.png"><link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
-<meta name="theme-color" content="#111110"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Personal"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>MOVH — Meu Treino</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<meta name="theme-color" content="#111110"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MOVH"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
@@ -2932,7 +2932,7 @@ function aDescansoFinalizar(){
   if (!aDescansoTimer) return;
   if ('Notification' in window && Notification.permission === 'granted' && document.visibilityState !== 'visible') {
     const tit = aLang==='en' ? 'Rest done! 💪' : 'Descanso acabou! 💪';
-    const opt = { body: aDescansoTimer.nome ? ((aLang==='en'?'Back to: ':'Hora de voltar pro: ') + aDescansoTimer.nome) : '', tag: 'movh-descanso', renotify: true, vibrate: [250,120,250,120,400], icon: '../icons/personal-192.png', badge: '../icons/personal-192.png' };
+    const opt = { body: aDescansoTimer.nome ? ((aLang==='en'?'Back to: ':'Hora de voltar pro: ') + aDescansoTimer.nome) : '', tag: 'movh-descanso', renotify: true, vibrate: [250,120,250,120,400], icon: 'icons/icon-192.png', badge: 'icons/icon-192.png' };
     let feito = false;
     try {
       if (navigator.serviceWorker && navigator.serviceWorker.ready) {
@@ -3093,11 +3093,11 @@ function aExCard(ex, faseAtual, eid, progressaoAuto, semanaDentroFase, duracaoSe
 const A_WHATSAPP_NUM = '5527988225340';
 // Atualização automática: o export grava o carimbo da versão em A_BUILD e em version.json.
 // Se o app ficou aberto/restaurado de uma versão antiga, recarrega sozinho (1x por versão).
-const A_BUILD = 'fad3e0dbda4e';
+const A_BUILD = '98e0cfa46358';
 async function aChecarVersao(){
   try {
     if (A_BUILD.indexOf('__') === 0) return;
-    const r = await fetch('../version.json?t=' + Date.now(), { cache: 'no-store' });
+    const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) return;
     const j = await r.json();
     if (!j || !j.build || j.build === A_BUILD) return;
@@ -4945,7 +4945,7 @@ function aPerRender(){
     if (b.detalhes) corpo += '<div class="cl-det">' + aEsc(b.detalhes) + '</div>';
     (b.exercicios || []).forEach(function(ex){
       if (!ex.nome) return;
-      var sr = b.conjugado ? (ex.reps ? (aEsc(ex.reps) + ' reps') : '') : ((ex.series || ex.reps) ? (aEsc(ex.series || '') + (ex.series && ex.reps ? '×' : '') + aEsc(ex.reps || '')) : '');
+      var sr = b.conjugado ? (ex.reps ? (aEsc(ex.reps) + (/^[\d\s\/×x\-–+.,]+$/.test(String(ex.reps)) ? ' reps' : '')) : '') : ((ex.series || ex.reps) ? (aEsc(ex.series || '') + (ex.series && ex.reps ? '×' : '') + aEsc(ex.reps || '')) : '');
       var pl = (ex.url && String(ex.url).indexOf('http') === 0) ? '<button type="button" class="cl-play" data-u="' + aEsc(ex.url) + '" onclick="aColPlay(this)" aria-label="Video">▶</button>' : '';
       var ch = (b.id || 'b') + '|' + aPerKey(ex.nome), kn = aPerKey(ex.nome);
       var v = aPerReg[aPerDia + '|' + ch] || { carga: '', obs: '', feito: false };
@@ -5028,7 +5028,7 @@ function aMontarColetivas(dados){
     }
     (b.exercicios || []).forEach(function(ex){
       if (!ex.nome) return;
-      var sr = b.conjugado ? (ex.reps ? (aEsc(ex.reps) + ' reps') : '') : ((ex.series || ex.reps) ? (aEsc(ex.series || '') + (ex.series && ex.reps ? '×' : '') + aEsc(ex.reps || '')) : '');
+      var sr = b.conjugado ? (ex.reps ? (aEsc(ex.reps) + (/^[\d\s\/×x\-–+.,]+$/.test(String(ex.reps)) ? ' reps' : '')) : '') : ((ex.series || ex.reps) ? (aEsc(ex.series || '') + (ex.series && ex.reps ? '×' : '') + aEsc(ex.reps || '')) : '');
       var pl = (ex.url && String(ex.url).indexOf('http') === 0) ? '<button type="button" class="cl-play" data-u="' + aEsc(ex.url) + '" onclick="aColPlay(this)" aria-label="Video">▶</button>' : '';
       corpo += '<div class="cl-ex-r"><span class="cl-ex-c">' + (sr || '•') + '</span><span class="cl-ex-n"><span>' + aEsc(ex.nome) + '</span>' + pl + '</span></div>';
     });
