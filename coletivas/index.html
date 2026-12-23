@@ -3,9 +3,9 @@
 <head>
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.google.com">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>MOVH — Meu Treino</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<meta name="theme-color" content="#111110"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MOVH"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>MOVH Coletivas</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/coletivas-apple-touch.png"><link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<meta name="theme-color" content="#111110"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Coletivas"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
@@ -2935,7 +2935,7 @@ function aDescansoFinalizar(){
   if (!aDescansoTimer) return;
   if ('Notification' in window && Notification.permission === 'granted' && document.visibilityState !== 'visible') {
     const tit = aLang==='en' ? 'Rest done! 💪' : 'Descanso acabou! 💪';
-    const opt = { body: aDescansoTimer.nome ? ((aLang==='en'?'Back to: ':'Hora de voltar pro: ') + aDescansoTimer.nome) : '', tag: 'movh-descanso', renotify: true, vibrate: [250,120,250,120,400], icon: 'icons/icon-192.png', badge: 'icons/icon-192.png' };
+    const opt = { body: aDescansoTimer.nome ? ((aLang==='en'?'Back to: ':'Hora de voltar pro: ') + aDescansoTimer.nome) : '', tag: 'movh-descanso', renotify: true, vibrate: [250,120,250,120,400], icon: '../icons/coletivas-192.png', badge: '../icons/coletivas-192.png' };
     let feito = false;
     try {
       if (navigator.serviceWorker && navigator.serviceWorker.ready) {
@@ -3100,7 +3100,7 @@ const A_BUILD = 'f6e912d55a6f';
 async function aChecarVersao(){
   try {
     if (A_BUILD.indexOf('__') === 0) return;
-    const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+    const r = await fetch('../version.json?t=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) return;
     const j = await r.json();
     if (!j || !j.build || j.build === A_BUILD) return;
